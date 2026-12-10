@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015, 2025, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2015, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -219,9 +219,9 @@ final class ECDHServerKeyExchange {
             }
 
             if (x509Credentials == null) {
-                // unlikely
-                throw chc.conContext.fatal(Alert.HANDSHAKE_FAILURE,
-                    "No X.509 credentials for ECDH ServerKeyExchange");
+                throw chc.conContext.fatal(Alert.UNEXPECTED_MESSAGE,
+                        "No X.509 credentials negotiated for " +
+                        "ECDH ServerKeyExchange: missing Certificate");
             }
 
             int ssid = Record.getInt16(m);
